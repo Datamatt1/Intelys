@@ -14,6 +14,7 @@ sujets_groupes = livre_sujet_propre.groupby("work_id").agg(sujet=("sujet", list)
 livres_complet = livres_propre.merge(livres_auteurs_nettoye, on="work_id", how="left")
 livres_complet = livres_complet.merge(auteurs_nettoye, on="author_id", how="left")
 livres_complet = livres_complet.merge(sujets_groupes, on="work_id", how="left")
+livres_complet= livres_complet[livres_complet["ordre"]<4]
 
 # Vérifications
 print(livres_complet.columns)
@@ -24,4 +25,5 @@ print("Nombre de livres uniques :", livres_complet["work_id"].nunique())
 # Export
 livres_complet.to_csv("data/final/livres_complet.csv", index=False)
 
-print(livres_complet)
+print(livres_complet.shape)
+print(livres_complet["sujet"])
