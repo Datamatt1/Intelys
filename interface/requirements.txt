@@ -1,0 +1,2 @@
+# Streamlit Community Cloud cherche les dépendances près du point d’entrée.
+-r ../requirements.txt
