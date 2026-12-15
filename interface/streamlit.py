@@ -17,6 +17,11 @@ if __name__ == "__main__" and "streamlit" not in sys.modules:
 import pandas as pd
 import streamlit as st
 
+# Streamlit Cloud lance ce fichier depuis un sous-dossier du dépôt.
+racine_projet = str(Path(__file__).resolve().parents[1])
+if racine_projet not in sys.path:
+    sys.path.insert(0, racine_projet)
+
 import moteur
 
 
